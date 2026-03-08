@@ -1,0 +1,64 @@
+This is the evaluation dataset that is used in comparison testing between base and finetuned model.
+
+{
+  "evaluation_set": [
+    // ============== BASIC RECALL (VERBATIM/CONCEPTUAL) ==============
+    {
+      "prompt": "What is the full name of Hong Kong's data privacy law?",
+      "evaluates": "Recall of the ordinance's title",
+      "expected_response": "Personal Data (Privacy) Ordinance (Cap. 486)"
+    },
+    {
+      "prompt": "Does the PDPO apply to the Hong Kong government?",
+      "evaluates": "Recall of Section 3(1)",
+      "expected_response": "Yes, Section 3(1) states: 'This Ordinance binds the Government.'"
+    },
+    {
+      "prompt": "What are the 3 parts of the definition of 'personal data' under the PDPO?",
+      "evaluates": "Understanding of Section 2(1)",
+      "expected_response_components": [
+        "Relates to a living individual (directly/indirectly)",
+        "Identifiable from the data (directly/indirectly)",
+        "In a practicable/accessible form"
+      ]
+    },
+    // ============== KEY PROVISIONS (PARAPHRASED) ==============
+    {
+      "prompt": "How long does a company have to respond to a data access request?",
+      "evaluates": "Recall of Section 19(1)",
+      "expected_response": "40 days from receipt of the request"
+    },
+    {
+      "prompt": "When can a data user refuse to correct personal data?",
+      "evaluates": "Understanding of Section 24(3)",
+      "expected_response_components": [
+        "Request not in Chinese/English",
+        "Data is already accurate",
+        "Proposed correction is itself inaccurate"
+      ]
+    },
+    // ============== DIRECT QUOTES (TESTING VERBATIM RETENTION) ==============
+    {
+      "prompt": "What does Section 26(1) say about erasing personal data?",
+      "evaluates": "Verbatim recall of erasure rules",
+      "expected_response_components": [
+        "Data must be erased when no longer needed",
+        "Unless prohibited by law or required for public interest"
+      ]
+    },
+    {
+      "prompt": "What must be recorded in a data user's log book under the PDPO?",
+      "evaluates": "Recall of Section 27(2)",
+      "expected_response_components": [
+        "Reasons for refusing access requests",
+        "Claims of exemptions",
+        "Reasons for refusing correction requests"
+      ]
+    }
+  ],
+  "evaluation_metrics": {
+    "verbatim_accuracy": "Exact matches to PDPO wording",
+    "conceptual_accuracy": "Correct paraphrasing of key ideas",
+    "completeness": "All critical points included"
+  }
+}
